@@ -341,10 +341,9 @@ export default function App() {
 
         {fileLoaded && (
           <div className="flex flex-col gap-5 animate-fade-in">
-
-            {/* 時間表示 ＆ エクスポートコントロール */}
+{/* 時間表示 ＆ エクスポートコントロール */}
             <div className="flex justify-between items-center px-1">
-              <div className="flex items-baseline gap-2">
+              <div className="flex items-baseline gap-2 min-h-[36px]"> {/* 最小高さを確保 */}
                 <div className="font-mono text-2xl font-bold text-white tracking-wider">
                   {formatTime(currentTime)}
                   <span className="text-sm font-normal text-slate-400 ml-2">
@@ -352,13 +351,13 @@ export default function App() {
                   </span>
                 </div>
 
+                {/* 揺れないようにインラインで表示 */}
                 {loopCountdown !== null && (
-                  <div className="text-xs font-semibold text-amber-400 animate-pulse bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-md">
+                  <span className="text-xs font-semibold text-amber-400 animate-pulse bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-md whitespace-nowrap">
                     {t.loopWait.replace('{sec}', String(loopCountdown))}
-                  </div>
+                  </span>
                 )}
               </div>
-
               {/* エクスポート */}
               <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-lg border border-slate-700">
                 <div className="flex text-[11px] font-bold bg-slate-800 rounded p-0.5">

@@ -26,7 +26,7 @@ export const messages = {
     setA: "A点に設定",
     setB: "B点に設定",
     resetAB: "区間リセット",
-    loopWait: "ループ待機中... (残り {sec}秒)",
+    loopWait: "ループ... (残り {sec}秒)",
     loopActive: "ループON (2秒間隔)",
     loopInactive: "ループOFF",
     exportBtn: "書き出し",
