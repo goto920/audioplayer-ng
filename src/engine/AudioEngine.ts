@@ -16,6 +16,7 @@ export class AudioEngine {
   private channelBuffers: Float32Array[] = [];
   private sampleRate = 44100;
   private numberOfChannels = 2;
+  private isNodeReady = false; // 新しい音源がWasmに投入済みかどうかのフラグ
 
   public peaks: number[] = [];
 
@@ -68,8 +69,10 @@ export class AudioEngine {
     this.channelBuffers = [];
     this.peaks = [];
     this.duration = 0;
+    this.isNodeReady = false;
   }
 
+  // ★ カラオケレコーダー同様、ファイル選択時はデコードと波形計算のみ（Safariの権限切れ・詰まりを防止）
   public async loadFile(file: File): Promise<string> {
     const ctx = await this.ensureContext();
     await this.disposeCurrentSound();
@@ -85,11 +88,35 @@ export class AudioEngine {
       this.channelBuffers.push(decodedAudio.getChannelData(c));
     }
 
+    // 波形ピークの計算
     this.calculatePeaks(this.channelBuffers[0]);
+
+    this.isNodeReady = false;
+    return file.name;
+  }
+
+  // ★ 再生ボタンが押された瞬間（強力なユーザー操作権限がある時）にWasmノードを安全に構築
+  private async setupStretchNode() {
+    if (this.isNodeReady) return;
+    const ctx = await this.ensureContext();
 
     if (!this.stretchNode) {
       this.stretchNode = await SignalsmithStretch(ctx);
+
+      this.stretchNode.setUpdateInterval(0.05, () => {
+        if (this.isPlaying && this.stretchNode) {
+          const time = this.stretchNode.inputTime;
+          // 最初の0.2秒以内の誤爆終了を防ぐガード
+          if (time >= this.duration - 0.05 && time > 1.0) {
+            this.pause();
+            this.callbacks.onEnded();
+          } else {
+            this.callbacks.onTimeUpdate(time);
+          }
+        }
+      });
     }
+
     await this.stretchNode.addBuffers(this.channelBuffers);
 
     if (!this.gainNode) {
@@ -99,24 +126,7 @@ export class AudioEngine {
 
     this.stretchNode.connect(this.gainNode);
     this.gainNode.connect(ctx.destination);
-
-    // ★ Safari対策: ロード直後にWasmが安定するよう少しウェイトを置く
-    await new Promise(r => setTimeout(r, 100));
-
-    this.stretchNode.setUpdateInterval(0.05, () => {
-      if (this.isPlaying && this.stretchNode) {
-        const time = this.stretchNode.inputTime;
-        // 最初の0.2秒以内の誤爆終了を防ぐガード
-        if (time >= this.duration - 0.05 && time > 1.0) {
-          this.pause();
-          this.callbacks.onEnded();
-        } else {
-          this.callbacks.onTimeUpdate(time);
-        }
-      }
-    });
-
-    return file.name;
+    this.isNodeReady = true;
   }
 
   private calculatePeaks(channelData: Float32Array) {
@@ -138,18 +148,20 @@ export class AudioEngine {
   }
 
   public async play(offsetSec = 0) {
-    if (!this.stretchNode || !this.ctx) return;
+    if (!this.ctx || this.channelBuffers.length === 0) return;
     if (this.ctx.state === 'suspended') {
       await this.ctx.resume();
     }
 
-    // ★ Safari対策: 再生直前にも微小ウェイトを挟んでWasmの準備を確実にさせる
+    // 再生直前にノードを確実に準備
+    await this.setupStretchNode();
+
     await new Promise(r => setTimeout(r, 30));
 
     const safeOffset = Math.max(0, Math.min(offsetSec, this.duration));
 
     this.stretchNode.schedule({
-      output: this.ctx.currentTime + 0.05, // 50ms先を指定して安全にスケジューリング
+      output: this.ctx.currentTime + 0.05,
       active: true,
       input: safeOffset,
       rate: this.tempo,
@@ -212,7 +224,6 @@ export class AudioEngine {
     return this.stretchNode ? this.stretchNode.inputTime : 0;
   }
 
-// 修正バージョン
   public async exportWav(startSec: number, endSec: number): Promise<Blob> {
     if (this.channelBuffers.length === 0) throw new Error("No audio loaded");
 
@@ -222,7 +233,6 @@ export class AudioEngine {
     const OfflineCtx = window.OfflineAudioContext || (window as any).webkitOfflineAudioContext;
     const offlineCtx = new OfflineCtx(this.numberOfChannels, totalFrames, this.sampleRate);
 
-    // ★ 修正1: チャンネル設定オプションを明示してSafariの自動最適化を防ぐ
     const offlineStretch = await SignalsmithStretch(offlineCtx, {
       numberOfInputs: 0,
       numberOfOutputs: 1,
@@ -245,7 +255,6 @@ export class AudioEngine {
       semitones: this.totalPitch
     });
 
-    // ★ 修正2: WebKitのメッセージキューがフラッシュされるのを強制的につなぎ留める
     await new Promise(resolve => setTimeout(resolve, 50));
 
     const renderedAudioBuffer = await offlineCtx.startRendering();
@@ -262,7 +271,6 @@ export class AudioEngine {
     const OfflineCtx = window.OfflineAudioContext || (window as any).webkitOfflineAudioContext;
     const offlineCtx = new OfflineCtx(this.numberOfChannels, totalFrames, this.sampleRate);
 
-    // ★ 修正1: チャンネル設定オプションを明示
     const offlineStretch = await SignalsmithStretch(offlineCtx, {
       numberOfInputs: 0,
       numberOfOutputs: 1,
@@ -285,7 +293,6 @@ export class AudioEngine {
       semitones: this.totalPitch
     });
 
-    // ★ 修正2: メッセージキューのフラッシュ待ち
     await new Promise(resolve => setTimeout(resolve, 50));
 
     const renderedAudioBuffer = await offlineCtx.startRendering();
