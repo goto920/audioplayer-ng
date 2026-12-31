@@ -5,9 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://goto920.github.io/audioplayer-ng/)
 
-Web Audio API と WebAssembly（Signalsmith Stretch）を活用した、ボーカル・楽器練習用の高音質ピッチ（キー）＆ テンポ（速度）可変オーディオプレイヤーです。
+A high-quality pitch- and tempo-shifting audio player for vocal and instrumental practice, powered by the Web Audio API and WebAssembly (Signalsmith Stretch).
 
-特にドラム・ギター・ボーカル等のフレーズ反復練習を快適に行うため、「A-B間ループ時の2秒インターバル」「最大32倍ズーム対応のピーク波形シークバー」「セント単位のピッチ微調整」「完全オフライン動作（PWA）」などを備えています。
+Designed specifically for musicians (such as drummers, guitarists, and vocalists) practicing phrase repetitions, it features a 2-second interval during A-B repeat, a peak waveform seekbar with up to 32x zoom, fine pitch tuning in cents, and full offline functionality (PWA).
 
 ![Audio Player NG Screenshot](./screenshot.png)
 
@@ -16,52 +16,52 @@ Web Audio API と WebAssembly（Signalsmith Stretch）を活用した、ボー�
 ## 🔗 Live Demo
 
 - **Web App**: [https://goto920.github.io/audioplayer-ng/](https://goto920.github.io/audioplayer-ng/)
-- **レガシー版 (iOS 12 等の旧端末向け)**: [https://goto920.github.io/variable-speed-pitch-audio-player/](https://goto920.github.io/variable-speed-pitch-audio-player/)
+- **Legacy Version (for iOS 12 / older devices)**: [https://goto920.github.io/variable-speed-pitch-audio-player/](https://goto920.github.io/variable-speed-pitch-audio-player/)
 
 ---
 
-## ✨ 主な機能
+## ✨ Key Features
 
-- **超高音質タイムストレッチ / ピッチシフト**
-  - 商用 DAW にも採用される C++ / WebAssembly DSP エンジン「**Signalsmith Stretch**」を搭載。
-  - スロー再生（`50%`）から倍速再生（`200%`）、キー変更（`±12` 半音）まで、アタック音（トランジェント）や音の輪郭を濁さず滑らかに再生します。
-- **演奏者目線の A-B ループ機能（2秒インターバル付き）**
-  - 苦手なフレーズを 0.1 秒単位の表示で確認しながら A 点〜B 間で繰り返し練習。
-  - ループ終端（B点）到達時、**自動的に2秒待機してから A 点に戻る「2秒インターバル機能」**（残り秒数カウントダウン表示付き）を搭載しており、フレーズ後にスティックや楽器を構え直す時間が作れます。
-- **最大32倍ズーム ＆ 自動追従ピーク波形シークバー**
-  - 音源読み込み時に最大振幅（ピーク）を事前計算し、低負荷で波形を描画。
-  - ドラムのスネアやキックのアタック山がひと目でわかり、ピンポイントで頭出しが可能です。
-  - `1x`〜`32x` 拡大再生時は、再生ヘッドが画面外に消えないよう中央へ自動スクロール。A-B ループ有効時はドラッグシークの範囲が A〜B 間に吸着（クランプ）されます。
-- **ピッチ微調整（半音 ＆ セント単位）**
-  - 半音単位（`±12`）に加え、1セント（1/100半音）単位（`±50¢`）でのチューニングが可能。
-  - 440Hz 音源を標準オーケストラ / ピアノの 442Hz に合わせる「**A = 442Hz (+8¢)**」および「**A = 440Hz (±0¢)**」プリセットボタン付き。
-- **音量調整 ＆ 音割れ防止プリセット**
-  - `-40 dB`（Mute）〜 `+6 dB` のゲイン調整に対応。ワンタップで切り替えられる「Mute」「-6 dB（標準・推奨）」「0 dB（原音）」ボタンを備えています。
-- **WAV ＆ MP3 のデュアルエクスポート**
-  - 変換後の音声をブラウザ単体（オフライン）の `OfflineAudioContext` でレンダリングしてファイル書き出し可能。
-  - **WAV**: 非圧縮 16-bit PCM での高速書き出し。
-  - **MP3**: スマホ保存や共有に便利な軽量 192 kbps 形式（`@breezystack/lamejs` による LAME エンコード）。
-  - A-B ループ有効時は指定区間のみの書き出しに対応し、ファイル名へピッチ・テンポ・A-B 区間を自動付与します。
-- **PWA（Progressive Web App）による完全オフライン動作**
-  - Service Worker（Workbox）により HTML / JS / CSS / 画像 / `.wasm` を端末内に永続キャッシュし、地下スタジオや機内モードでも100%オフラインで動作。
-  - 1時間ごとおよびタブ復帰時（`visibilitychange`）に新バージョンを自動チェックし、更新通知バナーから即座にアップデート可能です。
-- **レスポンシブ ＆ 日英多言語対応 ＆ レガシー端末案内**
-  - ブラウザ言語による自動判定（日本語 / 英語）、ワンタップ切り替え、クイック操作ガイドモーダルを搭載。
-  - `AudioContext` / `AudioWorkletNode` / `WebAssembly` 非対応の古い端末（iOS 12 等）では警告を表示し、レガシー版プレイヤーへ案内します。
-
----
-
-## 📱 動作環境
-
-- **PC**: Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge（各最新版）
-- **タブレット / スマートフォン**:
-  - iPadOS / iOS 14.5 以降 (Safari / Chrome)
-  - Android 10 以降 (Chrome)
-  - ※ iOS 12 等の旧世代端末は [レガシー版](https://goto920.github.io/variable-speed-pitch-audio-player/) をご利用ください。
+- **High-Quality Time-Stretch & Pitch-Shift**
+  - Powered by **Signalsmith Stretch**, a C++ / WebAssembly DSP engine used in commercial DAWs.
+  - Smoothly shifts tempo (`50%`–`200%`) and pitch (`±12` semitones) while preserving sharp transients and audio clarity.
+- **Musician-First A-B Repeat with 2-Second Interval**
+  - Loop challenging phrases between custom **A** and **B** points down to tenths of a second.
+  - Automatically pauses for **2 seconds** (with a countdown indicator) upon reaching Point B before restarting at Point A, giving you time to reset your hands or drumsticks.
+- **Up to 32x Zoom & Auto-Tracking Peak Waveform Seekbar**
+  - Pre-calculates audio amplitude peaks on load for zero-overhead rendering.
+  - Clearly visualizes drum transients (kick, snare) for pinpoint cueing, and automatically scrolls to keep the playhead centered while zoomed in (`1x`–`32x`).
+  - Dragging inside an active A-B loop automatically clamps/snaps seeking within the A–B range.
+- **Fine Pitch Tuning (Semitones & Cents)**
+  - Adjust key in `±12` semitones and fine-tune by `1 cent` (`±50¢`).
+  - Includes quick presets for **A = 440Hz (±0¢)** and **A = 442Hz (+8¢)** to match concert/piano pitch.
+- **Volume Control with Safety Presets**
+  - Adjust gain from `-40 dB` (Mute) up to `+6 dB`, with quick buttons for **Mute**, **-6 dB (Recommended default to prevent clipping)**, and **0 dB (Original)**.
+- **Client-Side WAV & MP3 Export**
+  - Render pitch- and tempo-shifted audio completely offline in the browser using `OfflineAudioContext`.
+  - **WAV**: Fast lossless 16-bit PCM rendering.
+  - **MP3**: Compact 192 kbps encoding via LAME (`@breezystack/lamejs`).
+  - Exports only the A–B interval automatically when A-B Repeat is enabled, embedding pitch, tempo, and range metadata into the filename.
+- **PWA & 100% Offline Support**
+  - Service Worker (Workbox) precaches HTML, JS, CSS, images, and `.wasm` assets locally for full offline operation in signal-free studios or airplane mode.
+  - Automatically checks for app updates hourly and on tab focus, displaying an instant update prompt.
+- **Responsive UI, Bilingual Support & Legacy Fallback**
+  - Auto-detects browser language (`EN` / `JA`) with one-tap switching and an integrated Quick User Guide modal.
+  - Checks for `AudioContext`, `AudioWorkletNode`, and `WebAssembly` support, guiding legacy devices (e.g., iOS 12) to the Legacy Player.
 
 ---
 
-## 🛠 技術スタック
+## 📱 Supported Environments
+
+- **Desktop**: Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge (latest versions)
+- **Tablet / Smartphone**:
+  - iPadOS / iOS 14.5 or later (Safari / Chrome)
+  - Android 10 or later (Chrome)
+  - *For iOS 12 or older devices, please use the [Legacy Version](https://goto920.github.io/variable-speed-pitch-audio-player/).*
+
+---
+
+## 🛠 Tech Stack
 
 - **Core**: React 18, TypeScript
 - **Build Tool**: Vite
@@ -74,100 +74,100 @@ Web Audio API と WebAssembly（Signalsmith Stretch）を活用した、ボー�
 
 ---
 
-## 📂 ディレクトリ構成
+## 📂 Directory Structure
 
     .
-    ├── vite.config.ts                  # Vite・Tailwind CSS v4・PWA (Workbox) 設定
+    ├── vite.config.ts                  # Vite, Tailwind CSS v4, & PWA (Workbox) configuration
     └── src/
-        ├── main.tsx                    # React アプリケーションのエントリポイント
-        ├── App.tsx                     # ルート UI・再生/ループ状態管理・PWA 更新制御
-        ├── vite-env.d.ts               # Vite / PWA 型参照と __BUILD_VERSION__ 宣言
-        ├── types.ts                    # 共通型定義 (Lang, PlayerState)
-        ├── messages.ts                 # 日英メッセージ辞書・時間フォーマット・互換性判定
+        ├── main.tsx                    # React application entry point
+        ├── App.tsx                     # Root UI, playback/loop state, & PWA update handling
+        ├── vite-env.d.ts               # Vite/PWA types & __BUILD_VERSION__ declaration
+        ├── types.ts                    # Shared TypeScript interfaces (Lang, PlayerState)
+        ├── messages.ts                 # EN/JA localization, time formatting, & compatibility check
         ├── components/
-        │   └── Waveform.tsx            # 最大32倍ズーム対応 Canvas ピーク波形シークバー
+        │   └── Waveform.tsx            # Zoomable (1x–32x) Canvas peak waveform & drag seekbar
         ├── engine/
-        │   └── AudioEngine.ts          # Web Audio + Signalsmith Stretch エンジン ＆ 書き出し処理
+        │   └── AudioEngine.ts          # Web Audio + Signalsmith Stretch engine & offline export
         └── lib/
-            ├── wav.ts                  # AudioBuffer → 16-bit PCM WAV Blob エンコーダ
-            └── mp3.ts                  # AudioBuffer → MP3 Blob エンコーダ (LAME)
+            ├── wav.ts                  # AudioBuffer to 16-bit PCM WAV Blob encoder
+            └── mp3.ts                  # AudioBuffer to MP3 Blob encoder (LAME)
 
 ---
 
-## 🧩 ファイルの役割と主要メソッド
+## 🧩 File Roles & Core Methods
 
-### 設定・エントリポイント
+### Configuration & Entry
 
 - **`vite.config.ts`**
-  - React、`@tailwindcss/vite`、`vite-plugin-pwa`（`registerType: 'prompt'`）を設定し、`js` / `css` / `html` / `ico` / `png` / `svg` / `wasm` をオフラインキャッシュ対象に含めます。
-  - 日本時間（JST）のビルド時刻を生成し、`__BUILD_VERSION__` として埋め込みます。
+  - Configures React, `@tailwindcss/vite`, and `vite-plugin-pwa` (`registerType: 'prompt'`) to precache `js`, `css`, `html`, `ico`, `png`, `svg`, and `wasm` assets.
+  - Computes a JST build timestamp injected globally as `__BUILD_VERSION__`.
 - **`src/main.tsx` / `src/vite-env.d.ts`**
-  - `StrictMode` で `<App />` を `#root` にマウントし、Vite / PWA クライアント型および `__BUILD_VERSION__` を定義します。
+  - Mounts `<App />` into `#root` with `StrictMode` and declares TypeScript ambient types (`__BUILD_VERSION__`, Vite/PWA clients).
 - **`src/App.tsx`**
-  - `AudioEngine`、`Waveform`、PWA 更新フック（`useRegisterSW`: 1時間間隔 ＆ `visibilitychange` 時に更新確認）、非対応ブラウザ警告、クイックガイドモーダルを統合します。
-  - 主なハンドラ：
-    - `handleFileChange(e)`: 選択された音声/動画ファイルを `engine.loadFile()` で読み込み、A-B 点と再生時間を初期化します。
-    - `handleEndReached()`: 曲終端または B 点到達時の制御。A-B ループ有効時は一時停止し、2秒間のカウントダウン後に A 点から再生を再開します。
-    - `togglePlay()` / `handleSeek(time)` / `handleRewindToStart()`: 再生/一時停止、シーク、A 点（または先頭）への頭出しを行います。
-    - `updatePitch(semi, cnt)` / `handleTempoChange(newTempo)` / `handleVolumeChange(newVol)` / `toggleMute()`: ピッチ（半音・セント）、テンポ、dB 音量をリアルタイム変更します。
-    - `handleExport()`: `AudioEngine` 経由で MP3（192 kbps）または WAV を生成し（ループ有効時は A-B 間のみ）、ダウンロードを実行します。
+  - Integrates `AudioEngine`, `Waveform`, PWA update registration (`useRegisterSW` polling hourly and on `visibilitychange`), compatibility warnings, and the Quick User Guide modal.
+  - Key handlers:
+    - `handleFileChange(e)`: Loads user-selected audio/video files via `engine.loadFile()`, resets A-B markers, and updates duration.
+    - `handleEndReached()`: Handles track completion or Point B arrival; when A-B Repeat is enabled, pauses and runs a 2-second countdown before resuming from Point A.
+    - `togglePlay()` / `handleSeek(time)` / `handleRewindToStart()`: Controls playback, seeking, and jumping back to Point A (or `0:00`).
+    - `updatePitch(semi, cnt)` / `handleTempoChange(newTempo)` / `handleVolumeChange(newVol)` / `toggleMute()`: Updates real-time DSP pitch, speed, and dB gain.
+    - `handleExport()`: Renders MP3 (`192 kbps`) or WAV via `AudioEngine` (scoped to A–B when loop is active) and triggers file download.
 
-### オーディオエンジン ＆ エンコーダ (`src/engine/`, `src/lib/`)
+### Audio Engine & Encoders (`src/engine/`, `src/lib/`)
 
 - **`src/engine/AudioEngine.ts`**
-  - `AudioContext`、`GainNode`、`SignalsmithStretch`（Wasm AudioWorklet）を管理するコアクラス。
-  - 主なメソッド：
-    - `loadFile(file)`: ファイルをデコードしてチャンネルバッファを保持し、`calculatePeaks()` で波形データを生成します（Safari のユーザー操作権限切れを防ぐため、この時点では Wasm ノードを構築しません）。
-    - `setupStretchNode()`: 再生開始時に遅延初期化で `SignalsmithStretch` を生成し、`0.05s` 間隔の再生位置コールバック登録・バッファ投入・オーディオグラフ接続を行います。
-    - `calculatePeaks(channelData)`: 1秒あたり 40 ポイント（最低 600 バー）でピーク振幅を抽出し、`Math.pow(max, 0.7)` で視認性を高めた配列を生成します。
-    - `play(offsetSec)` / `pause()` / `stop()` / `seek(targetSec)`: スケジューリングによるストレッチ再生・一時停止・シークを制御します。
-    - `setTempo(tempo)` / `setPitch(semitones, cents)` / `setVolume(db)`: 再生速度、合成ピッチ（`semitones + cents / 100`）、リニアゲイン（`10^(db/20)`）を反映します。
-    - `exportWav(startSec, endSec)` / `exportMp3(startSec, endSec, kbps)`: `OfflineAudioContext` と `SignalsmithStretch` で指定区間を高速レンダリングし、`Blob` を返します。
-    - `disposeCurrentSound()`: 再生停止・Wasm バッファ解放・ノード切断を行います。
+  - Wraps `AudioContext`, `GainNode`, and `SignalsmithStretch` (Wasm AudioWorklet).
+  - Key methods:
+    - `loadFile(file)`: Decodes audio data into channel buffers and pre-computes waveform peaks (`calculatePeaks()`) without initializing the Wasm node upfront (preventing Safari audio-permission timeout issues).
+    - `setupStretchNode()`: Lazily initializes `SignalsmithStretch`, attaches the `0.05s` progress callback, feeds channel buffers, and connects the audio graph on user-initiated playback.
+    - `calculatePeaks(channelData)`: Downsamples channel amplitudes (`40` points/sec, minimum `600` bars) with power scaling (`max^0.7`) for clear transient visibility.
+    - `play(offsetSec)` / `pause()` / `stop()` / `seek(targetSec)`: Controls scheduled Wasm stretch playback and transport position.
+    - `setTempo(tempo)` / `setPitch(semitones, cents)` / `setVolume(db)`: Updates stretch rate, combined pitch (`semitones + cents / 100`), and linear gain (`10^(db/20)`).
+    - `exportWav(startSec, endSec)` / `exportMp3(startSec, endSec, kbps)`: Uses `OfflineAudioContext` and `SignalsmithStretch` to render the requested range faster than real time and returns a `Blob`.
+    - `disposeCurrentSound()`: Stops playback, drops Wasm buffers, and disconnects nodes when loading a new file.
 - **`src/lib/wav.ts`**
-  - `audioBufferToWavBlob(buffer)`: チャンネルデータをインターリーブし、44バイトの RIFF/WAVE ヘッダと 16-bit 符号付き PCM データを構築して `audio/wav` の `Blob` を返します。
+  - `audioBufferToWavBlob(buffer)`: Interleaves channel data, writes a standard 44-byte RIFF/WAVE header, quantizes samples to 16-bit signed PCM, and returns an `audio/wav` `Blob`.
 - **`src/lib/mp3.ts`**
-  - `audioBufferToMp3Blob(buffer, kbps)`: `Float32Array` を `Int16Array` に変換し、`@breezystack/lamejs` の `Mp3Encoder` を用いて `1152` サンプル単位でエンコードし、`audio/mp3` の `Blob` を返します。
+  - `audioBufferToMp3Blob(buffer, kbps)`: Converts `Float32Array` channels to `Int16Array` and encodes frames (`1152` samples per block) using `Mp3Encoder` from `@breezystack/lamejs`, returning an `audio/mp3` `Blob`.
 
-### UI コンポーネント・ユーティリティ (`src/components/`, `src/messages.ts`, `src/types.ts`)
+### UI Components & Utilities (`src/components/`, `src/messages.ts`, `src/types.ts`)
 
 - **`src/components/Waveform.tsx`**
-  - 高解像度 `<canvas>` 上にピーク波形と A-B ループ区間を描画し、`1x`〜`32x`（2倍刻み）のズームに対応します。
-  - ズーム中は赤い再生ヘッドが常に中央付近に来るよう横スクロールを自動追従させます。
-  - マウスおよびタッチ操作でのドラッグシーク（`handleSeekFromEvent()`）に対応し、A-B ループ有効時は `[loopA, loopB]` の範囲にクランプします。
+  - Renders the peak bars and A-B loop highlight region onto a high-DPI `<canvas>` (`1x` to `32x` zoom in 2x steps).
+  - Auto-scrolls the horizontal container to center the red playhead during zoomed playback.
+  - Supports mouse and touch drag-seeking (`handleSeekFromEvent()`), clamping targets to `[loopA, loopB]` when A-B Repeat is active.
 - **`src/messages.ts`**
-  - 日英翻訳データ `messages`（UI 文言・クイック操作ガイド）、`getDefaultLang()`、`formatTime(secs)`（`mm:ss.d` 形式）、`checkCompatibility()`（`AudioContext` / `AudioWorkletNode` / `WebAssembly.instantiate` 対応チェック）を提供します。
+  - Provides `messages` (`ja` / `en` UI strings and Quick Guide items), `getDefaultLang()`, `formatTime(secs)` (`mm:ss.d`), and `checkCompatibility()` (`AudioContext`, `AudioWorkletNode`, and `WebAssembly.instantiate` checks).
 - **`src/types.ts`**
-  - `Lang` および `PlayerState` 型を定義します。
+  - Defines `Lang` and `PlayerState` TypeScript types.
 
 ---
 
-## 💻 開発者向け情報
+## 💻 Development
 
-    # リポジトリのクローン
+    # Clone the repository
     git clone https://github.com/goto920/audioplayer-ng.git
     cd audioplayer-ng
 
-    # 依存関係のインストール
+    # Install dependencies
     npm install
 
-    # 開発サーバーの起動 (HMR)
+    # Start development server (HMR)
     npm run dev
 
-    # 本番ビルド (dist/ に出力)
+    # Build for production (outputs to dist/)
     npm run build
 
-    # 本番プレビュー (PWA / Service Worker のローカル確認)
+    # Preview production build locally (verify PWA / Service Worker)
     npm run preview
 
-    # 自動ビルド & gh-pages ブランチへのデプロイ
+    # Build & deploy to gh-pages branch
     npm run deploy
 
 ---
 
-## 📄 ライセンス
+## 📄 License
 
-このプロジェクトは MIT License のもとで公開されています。
+This project is licensed under the MIT License.
 
 ---
 
